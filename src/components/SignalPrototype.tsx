@@ -1,3 +1,4 @@
+import { SignalVideoOnboarding } from './SignalVideoOnboarding'
 import { SignalHome, SignalHomePreview } from './SignalHome'
 import { useSignalPlayback, useDemoTimeline } from './signalPlayback'
 import { SignalPhoneViewport, SignalScreenContent, SignalSheet, SignalLegalLink, SignalLegalReference } from './SignalPrototypePrimitives'
@@ -58,7 +59,7 @@ export function SignalProjectCover({ compact = false }: { compact?: boolean }) {
 
 function SignalMobileFlow({ variant, preview = false, paused = false }: { variant: Variant; preview?: boolean; paused?: boolean }) {
   const [stage, setStage] = useState<Stage>('entry')
-  const { playing, reduced, pause, toggle, restart } = useSignalPlayback()
+  const { playing, reduced, pause, play, toggle, restart } = useSignalPlayback()
   const [revision, setRevision] = useState(0)
   const [accepted, setAccepted] = useState(false)
   const [trial, setTrial] = useState(false)
@@ -88,7 +89,6 @@ function SignalMobileFlow({ variant, preview = false, paused = false }: { varian
         after(2200, () => pointAt('request', true))
         after(2900, () => { setCursor(null); setStage('onboarding') })
       }
-      if (stage === 'onboarding') after(5000, () => setStage('review'))
       if (stage === 'review') {
         after(1800, () => screenRef.current?.scrollTo({ top: screenRef.current.scrollHeight, behavior: reduced ? 'instant' : 'smooth' }))
         if (variant.id === 'trial') {
@@ -121,15 +121,8 @@ function SignalMobileFlow({ variant, preview = false, paused = false }: { varian
       <SignalPhoneViewport preview={preview}><div className={`signal-mobile signal-mobile-${stage}`} ref={phoneRef} data-demo-playing={autoPlaying} data-signal-variant={variant.id} data-stage={stage} onPointerDownCapture={pause} onKeyDownCapture={pause}>
         {stage !== 'entry' && <div className="signal-status"><span>9:30</span><div><Asset name="wifi" /><Asset name="signal" /><Asset name="battery" /></div></div>}
         <div className="signal-phone-base" inert={!!sheet}><SignalScreenContent stage={stage} scrollRef={screenRef} reduced={reduced}>
-          {stage === 'entry' && <SignalHome><SignalMiniCard onStart={preview ? undefined : () => setStage('onboarding')} /></SignalHome>}
-          {stage === 'onboarding' && (
-            <div className="signal-onboarding">
-              <button type="button" className="signal-icon-button signal-skip" aria-label="Omitir presentación" onClick={() => setStage('review')}><Asset name="close" /></button>
-              <div className="signal-onboarding-card"><img src={`${assets}/card.png`} alt="Tarjeta de crédito Mercado Pago" /></div>
-              <h4>Hasta 50% OFF en tenis Reebook</h4>
-              <p>Beneficio exclusivo lunes y jueves.</p>
-            </div>
-          )}
+          {stage === 'entry' && <SignalHome><SignalMiniCard onStart={preview ? undefined : () => { setStage('onboarding'); if (!reduced) play() }} /></SignalHome>}
+          {stage === 'onboarding' && <SignalVideoOnboarding key={revision} playing={autoPlaying} onComplete={() => setStage('review')} onSkip={() => setStage('review')} onPlaybackBlocked={preview ? undefined : pause} />}
           {stage === 'review' && (
             <div className="signal-review">
               <div className="signal-review-nav"><button type="button" className="signal-icon-button" aria-label="Volver al onboarding" onClick={() => setStage('onboarding')}><Asset name="back" /></button></div>
@@ -158,7 +151,7 @@ function SignalMobileFlow({ variant, preview = false, paused = false }: { varian
       <SignalSheet open={!!sheet} title={sheet === 'legal' ? 'Referencia legal del prototipo' : sheet === 'date' ? 'Elige la fecha de pago' : '¿Dónde quieres recibir tu tarjeta?'} onClose={() => setSheet(null)} lang="es-MX" large={sheet === 'address'}>{sheet === 'legal' ? <SignalLegalReference href={`${figma}?node-id=${variant.prototype}`} /> : <>        {sheet === 'date' ? <><p>Tendrás hasta este día de cada mes para pagar tu estado de cuenta sin intereses.</p>{['1', '7', '15'].map(value => <label key={value}><input type="radio" name="payment-day" checked={day === value} onChange={() => { setDay(value); setSheet(null) }} />Día {value}</label>)}</> : <>{addresses.map(value => <label key={value}><input type="radio" name="shipping-address" checked={address === value} onChange={() => { setAddress(value); setSheet(null) }} />{value}</label>)}{newAddress === null ? <button type="button" className="signal-add-address" onClick={() => setNewAddress('')}><Asset name="add" />Agregar otra dirección <Asset name="arrow-right" /></button> : <form onSubmit={e => { e.preventDefault(); if (newAddress.trim()) { setAddress(newAddress.trim()); setSheet(null); setNewAddress(null) } }}><label className="signal-new-address">Otra dirección<input required value={newAddress} onChange={e => setNewAddress(e.target.value)} /></label><button type="submit" className="signal-primary">Guardar dirección</button></form>}</>}
 </>}</SignalSheet></div></SignalPhoneViewport>
       {!preview && <p className="signal-playback-status" role="status">{stage === 'success' ? 'Recorrido finalizado. Podés reiniciarlo.' : playing ? 'Reproducción automática · Simulación' : 'En pausa · Podés explorar o reanudar'}</p>}
-      {!preview && (stage === 'onboarding' || stage === 'success') && <p className="signal-playback-status">El video original de esta pantalla está pendiente de incorporar. <a href={`${figma}?node-id=${variant.prototype}`} target="_blank" rel="noreferrer">Ver animación en Figma ↗</a></p>}
+      {!preview && stage === 'success' && <p className="signal-playback-status">El video original de esta pantalla está pendiente de incorporar. <a href={`${figma}?node-id=${variant.prototype}`} target="_blank" rel="noreferrer">Ver animación en Figma ↗</a></p>}
       {!preview && stage === 'processing' && !playing && <button className="signal-external-next" type="button" onClick={() => setStage('success')}>Ver confirmación</button>}
       {!preview && stage === 'onboarding' && <button type="button" className="signal-external-next" onClick={() => { pause(); setStage('review') }}>Avanzar a la revisión</button>}
 
@@ -187,7 +180,7 @@ export function SignalPrototypeGallery() {
           <div className="signal-source-links"><a href={`${figma}?node-id=${variant.handoff}`} target="_blank" rel="noreferrer">Handoff ↗</a><a href={`${figma}?node-id=${variant.prototype}`} target="_blank" rel="noreferrer">Ejemplo en Figma ↗</a></div>
         </article>)}
       </div>
-      <p className="mt-4 text-xs text-neutral-500">Reproducción automática con opción de pausa y navegación manual. Consultá Figma para ver las animaciones del onboarding.</p>
+      <p className="mt-4 text-xs text-neutral-500">Onboarding con el video original de Figma. Reproducción automática sin sonido, con opción de pausa y navegación manual.</p>
       <SignalBrazilPrototypeGallery />
       <dialog ref={dialogRef} className="signal-proto-dialog" aria-label={`Prototipo Signal Personalizado ${active?.title ?? ''}`} onCancel={() => setActive(null)} onClick={e => { if (e.target === e.currentTarget) setActive(null) }}>
         <div className="signal-dialog-header"><h3>{active?.title} · MLM · Mercado Pago</h3><button type="button" onClick={() => setActive(null)}>Cerrar</button></div>
