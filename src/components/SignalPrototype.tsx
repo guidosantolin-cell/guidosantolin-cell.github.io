@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { SignalTrialIcon } from './SignalTrialIcon'
 import './signal-prototype.css'
+import { SignalBrazilPrototypeGallery } from './SignalBrazilPrototype'
 
 const assets = '/case-studies/signal-personalizado/assets'
 const figma = 'https://www.figma.com/design/NPF1L9jgOapXoNuM7OL50U/-All-sites--SIGNALS-Value-prop--HO-'
@@ -197,6 +198,7 @@ export function SignalPrototypeGallery() {
         </article>)}
       </div>
       <p className="mt-4 text-xs text-neutral-500">Reproducción automática con opción de pausa y navegación manual. Consultá Figma para ver las animaciones del onboarding.</p>
+      <SignalBrazilPrototypeGallery />
       <dialog ref={dialogRef} className="signal-proto-dialog" aria-label={`Prototipo Signal Personalizado ${active?.title ?? ''}`} onCancel={() => setActive(null)} onClick={e => { if (e.target === e.currentTarget) setActive(null) }}>
         <div className="signal-dialog-header"><h3>{active?.title} · MLM · Mercado Pago</h3><button type="button" onClick={() => setActive(null)}>Cerrar</button></div>
         {active && <SignalMobileFlow key={active.id} variant={active} />}
