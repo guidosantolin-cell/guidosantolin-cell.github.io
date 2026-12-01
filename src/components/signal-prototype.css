@@ -120,7 +120,7 @@
 @media(prefers-reduced-motion:reduce) { .signal-demo-cursor { transition: none; } .signal-demo-click .signal-demo-ripple,.signal-demo-click svg { animation: none; } }
 
 /* A fixed design canvas is scaled as a whole, including its contained overlays. */
-.signal-phone-host { padding-inline: 16px; width: 100%; }
+.signal-phone-host { padding-inline: 0; width: 100%; }
 .signal-phone-window { position: relative; margin-inline: auto; overflow: hidden; }
 .signal-phone-canvas { position: absolute; inset: 0 auto auto 0; width: 376px; height: 816px; transform-origin: top left; }
 .signal-mobile { width: 360px; max-width: none; height: 800px; min-height: 800px; overflow: hidden; background: #3d3d48; }
