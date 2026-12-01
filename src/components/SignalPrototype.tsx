@@ -1,3 +1,4 @@
+import { SignalHome, SignalHomePreview } from './SignalHome'
 import { useSignalPlayback, useDemoTimeline } from './signalPlayback'
 import { SignalPhoneViewport, SignalScreenContent, SignalSheet, SignalLegalLink, SignalLegalReference } from './SignalPrototypePrimitives'
 import { useEffect, useRef, useState } from 'react'
@@ -111,7 +112,7 @@ function SignalMobileFlow({ variant, preview = false, paused = false }: { varian
   return (
     <>
       {!preview && <div className="signal-flow-tools">
-        <p aria-live="polite">{({ entry: '1. Minicard', onboarding: '2. Onboarding', review: '3. Revisión y confirmación', processing: '4. Preparación', success: '5. Confirmación' })[stage]}</p>
+        <p aria-live="polite">{({ entry: '1. Home · Minicard', onboarding: '2. Onboarding', review: '3. Revisión y confirmación', processing: '4. Preparación', success: '5. Confirmación' })[stage]}</p>
         <div className="signal-playback-controls">
           {stage !== 'success' && <button type="button" onClick={toggle}>{playing ? 'Pausar' : 'Reproducir'}</button>}
           <button type="button" onClick={reset}>Reiniciar</button>
@@ -120,7 +121,7 @@ function SignalMobileFlow({ variant, preview = false, paused = false }: { varian
       <SignalPhoneViewport preview={preview}><div className={`signal-mobile signal-mobile-${stage}`} ref={phoneRef} data-demo-playing={autoPlaying} data-signal-variant={variant.id} data-stage={stage} onPointerDownCapture={pause} onKeyDownCapture={pause}>
         {stage !== 'entry' && <div className="signal-status"><span>9:30</span><div><Asset name="wifi" /><Asset name="signal" /><Asset name="battery" /></div></div>}
         <div className="signal-phone-base" inert={!!sheet}><SignalScreenContent stage={stage} scrollRef={screenRef} reduced={reduced}>
-          {stage === 'entry' && <div className="signal-entry"><SignalMiniCard onStart={preview ? undefined : () => setStage('onboarding')} /></div>}
+          {stage === 'entry' && <SignalHome><SignalMiniCard onStart={preview ? undefined : () => setStage('onboarding')} /></SignalHome>}
           {stage === 'onboarding' && (
             <div className="signal-onboarding">
               <button type="button" className="signal-icon-button signal-skip" aria-label="Omitir presentación" onClick={() => setStage('review')}><Asset name="close" /></button>
@@ -181,7 +182,7 @@ export function SignalPrototypeGallery() {
       <div className="signal-gallery">
         {variants.map(variant => <article key={variant.id}>
           <h4>{variant.title}</h4><p>{variant.description}</p>
-          <div className="signal-gallery-preview"><SignalMiniCard /></div>
+          <div className="signal-gallery-preview"><SignalHomePreview><SignalMiniCard /></SignalHomePreview></div>
           <button type="button" className="signal-open-prototype" onClick={() => setActive(variant)}>Reproducir {variant.title}</button>
           <div className="signal-source-links"><a href={`${figma}?node-id=${variant.handoff}`} target="_blank" rel="noreferrer">Handoff ↗</a><a href={`${figma}?node-id=${variant.prototype}`} target="_blank" rel="noreferrer">Ejemplo en Figma ↗</a></div>
         </article>)}

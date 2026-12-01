@@ -1,3 +1,4 @@
+import { SignalHome, SignalHomePreview } from './SignalHome'
 import { useSignalPlayback, useDemoTimeline } from './signalPlayback'
 import { SignalPhoneViewport, SignalScreenContent, SignalSheet, SignalLegalLink, SignalLegalReference } from './SignalPrototypePrimitives'
 import { useEffect, useRef, useState } from 'react'
@@ -13,7 +14,7 @@ const variants = [
 ] as const
 type Variant = typeof variants[number]
 type Stage = 'entry' | 'onboarding' | 'review' | 'overlimit' | 'processing' | 'success'
-const stageNames: Record<Stage, string> = { entry: '1. Minicard', onboarding: '2. Onboarding', review: '3. Revisión y confirmación', overlimit: '4. Crédito emergencial', processing: '5. Preparación', success: '6. Confirmación' }
+const stageNames: Record<Stage, string> = { entry: '1. Home · Minicard', onboarding: '2. Onboarding', review: '3. Revisión y confirmación', overlimit: '4. Crédito emergencial', processing: '5. Preparación', success: '6. Confirmación' }
 const addresses = [
   'Av. Dr. Honório Alvares Timóteo Penteado, 1356 - São Paulo',
   'Rua Juvenal Antônio Ramos, 954 - Florianópolis - Santa Catarina',
@@ -112,7 +113,7 @@ function BrazilFlow({ variant }: { variant: Variant }) {
       <div ref={phoneRef} className={`signal-mobile signal-br-phone signal-br-stage-${stage}`} data-br-stage={stage} data-br-variant={variant.id} lang="pt-BR" data-demo-playing={playing} onPointerDownCapture={pause} onKeyDownCapture={pause}>
         {stage !== 'entry' && <div className="signal-status"><span>9:30</span><div><Asset name="wifi" /><Asset name="signal" /><Asset name="battery" /></div></div>}
         <div className="signal-phone-base" inert={!!sheet}><SignalScreenContent stage={stage} scrollRef={scrollRef} reduced={reduced}>
-          {stage === 'entry' && <div className="signal-entry"><BrazilMiniCard onStart={() => setStage('onboarding')} onBenefits={() => setStage('review')} /></div>}
+          {stage === 'entry' && <SignalHome brazil><BrazilMiniCard onStart={() => setStage('onboarding')} onBenefits={() => setStage('review')} /></SignalHome>}
           {stage === 'onboarding' && <div className="signal-br-onboarding"><button className="signal-icon-button signal-skip" type="button" aria-label="Pular apresentação" onClick={() => setStage('review')}><Asset name="close" /></button><h4>30% OFF em pneus, freios, óleos e mais</h4><p>Benefício exclusivo até esgotar o estoque.</p><div className="signal-br-progress" /></div>}
           {stage === 'review' && <div className={`signal-br-review signal-br-review-${variant.id}`}>
             <div className="signal-review-nav"><button className="signal-icon-button" type="button" aria-label="Voltar à apresentação" onClick={() => setStage('onboarding')}><Asset name="back" /></button></div>
@@ -154,7 +155,7 @@ export function SignalBrazilPrototypeGallery() {
   return <div className="mt-12" aria-labelledby="signal-brazil-title">
     <h3 id="signal-brazil-title" className="text-lg font-semibold text-neutral-900">Mobile - Brasil (MLB) . Mercado Pago</h3>
     <p className="mt-2 text-sm text-neutral-600">BAU, Free Trial y Meli+ con beneficio personalizado, revisión y oferta opcional de crédito emergencial. Reproducción automática con cursor, pausa y navegación manual. Todos los datos y las selecciones son simulados.</p>
-    <div className="signal-gallery">{variants.map(variant => <article key={variant.id}><h4>{variant.title}</h4><p>{variant.description}</p><div className="signal-gallery-preview signal-br-gallery-preview"><BrazilMiniCard /></div><button className="signal-open-prototype" type="button" onClick={() => setActive(variant)}>Reproducir {variant.title}</button><div className="signal-source-links"><a href={`${figma}?node-id=${variant.node}`} target="_blank" rel="noreferrer">Flujo en Figma ↗</a></div></article>)}</div>
+    <div className="signal-gallery">{variants.map(variant => <article key={variant.id}><h4>{variant.title}</h4><p>{variant.description}</p><div className="signal-gallery-preview signal-br-gallery-preview"><SignalHomePreview brazil><BrazilMiniCard /></SignalHomePreview></div><button className="signal-open-prototype" type="button" onClick={() => setActive(variant)}>Reproducir {variant.title}</button><div className="signal-source-links"><a href={`${figma}?node-id=${variant.node}`} target="_blank" rel="noreferrer">Flujo en Figma ↗</a></div></article>)}</div>
     <p className="mt-4 text-xs text-neutral-500">Onboarding y congrats: adaptación de contenido. Los videos originales no están incluidos; consultá los flujos de Figma para ver esas animaciones.</p>
     <dialog ref={dialogRef} className="signal-proto-dialog signal-br-dialog" aria-label={`Prototipo Signal Personalizado MLB ${active?.title ?? ''}`} onCancel={() => setActive(null)} onClick={e => { if (e.target === e.currentTarget) setActive(null) }}>
       <div className="signal-dialog-header"><h3>{active?.title} · MLB · Mercado Pago</h3><button type="button" onClick={() => setActive(null)}>Cerrar</button></div>

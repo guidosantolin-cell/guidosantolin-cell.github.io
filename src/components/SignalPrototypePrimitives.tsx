@@ -7,15 +7,16 @@ export function SignalPhoneViewport({ children, preview = false }: { children: R
   useLayoutEffect(() => {
     if (preview) return
     const element = host.current
-    const resize = () => setScale(Math.min(1, (element?.clientWidth ?? 360) / 360, Math.max(200, window.innerHeight - 160) / 800))
+    const resize = () => setScale(Math.min(1, (element?.clientWidth ?? 376) / 376, Math.max(200, window.innerHeight - 220) / 816))
     resize()
     const observer = new ResizeObserver(resize)
     if (element) observer.observe(element)
     window.addEventListener('resize', resize)
     return () => { observer.disconnect(); window.removeEventListener('resize', resize) }
   }, [preview])
-  if (preview) return children
-  return <div ref={host} className="signal-phone-host"><div className="signal-phone-window" style={{ width: 360 * scale, height: 800 * scale }}><div className="signal-phone-canvas" style={{ transform: `scale(${scale})` }}>{children}</div></div></div>
+  const phone = <div className="signal-phone-shell">{children}</div>
+  if (preview) return phone
+  return <div ref={host} className="signal-phone-host"><div className="signal-phone-window" style={{ width: 376 * scale, height: 816 * scale }}><div className="signal-phone-canvas" style={{ transform: `scale(${scale})` }}>{phone}</div></div></div>
 }
 
 const stageOrder = ['entry', 'onboarding', 'review', 'overlimit', 'processing', 'success']

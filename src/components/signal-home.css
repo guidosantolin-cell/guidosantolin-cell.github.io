@@ -1,0 +1,74 @@
+.signal-home { position: relative; width: 360px; height: 800px; overflow: hidden; background: #fff; color: #282834; color-scheme: light; font-family: SignalInter,sans-serif; font-size: 14px; line-height: 18px; }
+.signal-home-background { position: absolute; top: 0; left: 0; }
+.signal-home-status { position: absolute; top: 0; left: 0; width: 360px; height: 60px; padding: 20px 23px 12px 30px; display: flex; align-items: center; justify-content: space-between; color: #000; font-size: 17px; line-height: 22px; font-weight: 600; }
+.signal-home-status-icons { display: flex; align-items: center; }
+.signal-home-island { position: absolute; top: 12px; left: 117px; width: 127px; height: 36px; border-radius: 46px; background: #000; }
+.signal-home-island>img:first-child { position: absolute; left: 93px; top: 9px; }
+.signal-home-island>img:last-child { position: absolute; left: 97.9px; top: 13.115px; width: 10.302px; height: 10.486px; }
+.signal-home-header { position: absolute; top: 60px; left: 0; width: 360px; padding: 4px 16px 8px; display: flex; align-items: center; justify-content: space-between; }
+.signal-home-profile { display: flex; align-items: center; gap: 8px; }
+.signal-home-profile>img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; }
+.signal-home-profile>strong { font-weight: 600; }
+.signal-home-header-icons { display: flex; gap: 8px; }
+.signal-home-header-icons>span { display: flex; align-items: center; justify-content: center; padding: 8px; border-radius: 12px; background: rgba(255,255,255,.4); }
+.signal-home-content { position: absolute; top: 118px; left: 16px; width: 328px; display: flex; flex-direction: column; gap: 32px; }
+.signal-home-tabs { display: flex; gap: 4px; height: 42px; align-items: stretch; }
+.signal-home-tabs>span { padding: 12px; white-space: nowrap; }
+.signal-home-tabs>.signal-home-tab-active { position: relative; background: #fff; border-radius: 20px 20px 0 0; font-weight: 600; margin-right: 4px; }
+.signal-home-tab-active>img { position: absolute; right: -8px; bottom: 0; }
+.signal-home-bank-panel { display: flex; flex-direction: column; gap: 16px; padding: 16px; background: #fff; border-radius: 0 20px 20px 20px; box-shadow: 0 8px 12px rgba(40,40,52,.1); }
+.signal-home-balance { display: flex; flex-direction: column; gap: 4px; }
+.signal-home-balance-row { display: flex; align-items: center; justify-content: space-between; height: 34px; }
+.signal-home-money { display: flex; gap: 4px; align-items: center; font-size: 28px; line-height: 34px; font-weight: 600; }
+.signal-home-eye { display: flex; width: 24px; height: 24px; align-items: center; justify-content: center; }
+.signal-home-textlink { display: inline-flex; align-items: center; gap: 4px; color: #434ce4; font-weight: 600; }
+.signal-home-balance>p { color: #1f8923; font-size: 12px; line-height: 16px; font-weight: 600; }
+.signal-home-income { display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 12px; background: #defade; }
+.signal-home-income>div { display: flex; align-items: center; gap: 8px; }
+.signal-home-income p { flex: 1; }
+.signal-home-income strong { font-weight: 600; }
+.signal-home-chevron { display: flex; align-items: center; justify-content: center; width: 20px; height: 20px; flex: none; }
+.signal-home-deposit { display: flex; align-items: center; justify-content: center; height: 40px; border-radius: 12px; color: #fff; background: #434ce4; font-weight: 600; }
+.signal-home-debit { display: flex; gap: 6px; align-items: center; min-height: 52px; border: 1px solid #d0d4e6; border-radius: 20px; padding: 16px; }
+.signal-home-debit>strong { font-size: 14px; line-height: 18px; font-weight: 600; white-space: nowrap; }
+.signal-home-debit-logos { display: flex; gap: 4px; align-items: center; }
+.signal-home-debit>.signal-home-chevron { margin-left: auto; }
+.signal-home-minicard { width: 328px; }
+.signal-home-following>h4 { font-size: 20px; line-height: 24px; font-weight: 700; margin-bottom: 8px; }
+.signal-home-tabbar { position: absolute; left: 0; top: 728px; width: 360px; height: 88px; border-radius: 16px 16px 0 0; padding: 11px 16px 0; background: #fff; box-shadow: 0 -8px 12px rgba(37,37,55,.1); }
+.signal-home-nav-items { display: flex; justify-content: space-between; }
+.signal-home-nav-items>span { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; width: 64px; height: 40px; font-size: 10px; line-height: 12px; font-weight: 500; color: #252537; }
+.signal-home-nav-items>.signal-home-nav-active { color: #4850e5; font-weight: 600; }
+.signal-home-nav-active::before { content: ''; position: absolute; top: -11px; width: 32px; height: 3px; border-radius: 24px; background: #4850e5; box-shadow: 0 1px 4px rgba(72,80,229,.6); }
+.signal-home-nav-icon { display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; }
+.signal-home-nav-items>.signal-home-nav-pix { justify-content: flex-end; }
+.signal-home-nav-pix>span { position: absolute; top: -33px; width: 56px; height: 56px; border-radius: 44px; background: #42d6c1; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 6px rgba(66,214,193,.7); }
+.signal-home-bottom-indicator { position: absolute; bottom: 8px; left: 108px; width: 144px; height: 5px; border-radius: 100px; background: #282834; }
+.signal-home-br .signal-home-background { top: 52px; }
+.signal-home-br .signal-home-status { height: 52px; padding: 22px 16px 10px; font-size: 14px; line-height: 20px; background: #ffe600; }
+.signal-home-android-camera { position: absolute; top: 18px; left: 168px; }
+.signal-home-br .signal-home-status-icons { position: relative; width: 46px; height: 17px; }
+.signal-home-br .signal-home-status-icons>img { position: absolute; top: 0; left: 0; }
+.signal-home-br .signal-home-status-icons>img:nth-child(2) { left: 16px; }
+.signal-home-br .signal-home-status-icons>img:last-child { left: 38px; top: 1px; }
+.signal-home-br .signal-home-header { top: 52px; padding-block: 12px; }
+.signal-home-br .signal-home-profile { gap: 12px; font-size: 16px; line-height: 20px; }
+.signal-home-br .signal-home-content { top: 124px; }
+.signal-home-br .signal-home-tabs { gap: 0; justify-content: space-between; }
+.signal-home-br .signal-home-tabs>span { padding-inline: 10px; }
+.signal-home-br .signal-home-tabs>.signal-home-tab-active { padding-inline: 12px; }
+.signal-home-income-br { gap: 8px; }
+.signal-home-income-br>div:first-child { justify-content: space-between; }
+.signal-home-income-br>div:last-child { font-size: 12px; line-height: 16px; }
+.signal-home-income-br>div:last-child p strong { color: #1f8923; }
+.signal-home-income-br .signal-home-deposit { flex: none; padding: 8px 12px; height: 32px; border-radius: 8px; }
+.signal-home-br .signal-home-tabbar { top: 702px; height: 98px; padding: 14px 0 0; }
+.signal-home-br .signal-home-nav-items>span { width: 72px; }
+.signal-home-br .signal-home-nav-active::before { top: -14px; }
+.signal-home-preview { position: absolute; top: 0; left: 50%; width: 376px; height: 816px; transform: translateX(-50%) scale(.25); transform-origin: top center; pointer-events: none; }
+.signal-gallery-preview:has(.signal-home-preview) { height: 212px; }
+.signal-gallery-preview .signal-home-preview .signal-mini { position: static; transform: none; max-width: 100%; }
+.signal-home-debit { height: 52px; padding-block: 15px; flex: none; }
+.signal-home-br .signal-home-nav-pix img { filter: invert(1); }
+
+.signal-home-br .signal-home-header-icons>span { width: 40px; height: 40px; padding: 0; }
