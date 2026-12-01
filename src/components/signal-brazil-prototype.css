@@ -11,7 +11,7 @@ button.signal-br-benefits-link { cursor: pointer; }
 .signal-br-phone .signal-screen-scroll { scrollbar-width: none; }
 .signal-br-phone .signal-screen-scroll::-webkit-scrollbar { display: none; }
 .signal-br-phone .signal-home-indicator { margin: 12px auto 8px; }
-.signal-br-entry { background: #fff !important; }
+.signal-br-phone.signal-br-stage-entry { background: #fff !important; }
 .signal-br-review { min-height: 736px; display: flex; flex-direction: column; }
 .signal-br-review-meli { min-height: 696px; }
 .signal-br-review-trial { min-height: 836px; }
@@ -49,8 +49,10 @@ button.signal-br-benefits-link { cursor: pointer; }
 .signal-br-overlimit .signal-br-secondary { background: #1b2755; }
 .signal-br-overlimit .signal-primary { font-size: 14px; line-height: 20px; }
 .signal-br-overlimit~.signal-home-indicator { background: white; }
-.signal-br-phone.signal-br-overlimit { background: #050509; padding-bottom: 0; }
-.signal-br-phone.signal-br-overlimit>.signal-status { position: absolute; top: 0; left: 0; right: 0; z-index: 2; padding-top: 22px; }
+.signal-br-phone.signal-br-stage-overlimit { background: #050509; padding-bottom: 0; }
+.signal-br-phone.signal-br-stage-overlimit>.signal-status { position: absolute; top: 0; left: 0; right: 0; z-index: 2; padding-top: 22px; }
 @keyframes signal-br-loading { from { transform: translateX(-100%); } to { transform: translateX(385%); } }
 @media(max-width:639px) { .signal-br-gallery-preview { height: 215px; } }
 @media(prefers-reduced-motion:reduce) { .signal-br-progress::after { animation: none; } }
+
+.signal-br-phone.signal-br-stage-onboarding,.signal-br-phone.signal-br-stage-processing,.signal-br-phone.signal-br-stage-success { background: #080e16; }

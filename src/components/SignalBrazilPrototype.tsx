@@ -132,7 +132,7 @@ function BrazilFlow({ variant }: { variant: Variant }) {
   return <>
     <div className="signal-flow-tools"><p aria-live="polite">{stageNames[stage]}</p><div className="signal-playback-controls">{stage !== 'success' && <button type="button" onClick={() => setPlaying(value => !value)}>{playing ? 'Pausar' : 'Reproducir'}</button>}<button type="button" onClick={reset}>Reiniciar</button></div></div>
     <div ref={hostRef} className="signal-br-host"><div className="signal-br-viewport" style={{ width: 360 * scale, height: 800 * scale }}>
-      <div ref={phoneRef} className={`signal-mobile signal-br-phone signal-br-${stage}`} data-br-stage={stage} data-br-variant={variant.id} lang="pt-BR" style={{ transform: `scale(${scale})` }} onPointerDownCapture={() => setPlaying(false)} onKeyDownCapture={() => setPlaying(false)}>
+      <div ref={phoneRef} className={`signal-mobile signal-br-phone signal-br-stage-${stage}`} data-br-stage={stage} data-br-variant={variant.id} lang="pt-BR" style={{ transform: `scale(${scale})` }} onPointerDownCapture={() => setPlaying(false)} onKeyDownCapture={() => setPlaying(false)}>
         {stage !== 'entry' && <div className="signal-status"><span>9:30</span><div><Asset name="wifi" /><Asset name="signal" /><Asset name="battery" /></div></div>}
         <div className="signal-screen-scroll" ref={scrollRef}>
           {stage === 'entry' && <div className="signal-entry"><BrazilMiniCard onStart={() => setStage('onboarding')} onBenefits={() => setStage('review')} /></div>}
