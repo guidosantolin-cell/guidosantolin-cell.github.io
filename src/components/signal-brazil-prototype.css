@@ -56,3 +56,5 @@ button.signal-br-benefits-link { cursor: pointer; }
 @media(prefers-reduced-motion:reduce) { .signal-br-progress::after { animation: none; } }
 
 .signal-br-phone.signal-br-stage-onboarding,.signal-br-phone.signal-br-stage-processing,.signal-br-phone.signal-br-stage-success { background: #080e16; }
+.signal-mobile.signal-br-phone { position: relative; inset: auto; }
+.signal-br-progress::after { animation-timing-function: linear; }

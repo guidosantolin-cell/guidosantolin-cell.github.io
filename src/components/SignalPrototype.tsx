@@ -1,3 +1,5 @@
+import { useSignalPlayback, useDemoTimeline } from './signalPlayback'
+import { SignalPhoneViewport, SignalScreenContent, SignalSheet, SignalLegalLink, SignalLegalReference } from './SignalPrototypePrimitives'
 import { useEffect, useRef, useState } from 'react'
 import { SignalTrialIcon } from './SignalTrialIcon'
 import './signal-prototype.css'
@@ -11,7 +13,7 @@ const variants = [
   { id: 'meli', title: 'Meli+', description: 'El beneficio convive con las ventajas de una suscripción vigente.', handoff: '25553-108969', prototype: '25562-149869' },
 ] as const
 type Variant = typeof variants[number]
-type Stage = 'entry' | 'onboarding' | 'review' | 'success'
+type Stage = 'entry' | 'onboarding' | 'review' | 'processing' | 'success'
 const addresses = [
   'Manzano 99, Florida Delegación, Álvaro Obregón, 01030 Ciudad de México, CDMX',
   'Av. Veracruz 102, Roma Norte, Cuauhtémoc, 06700 Ciudad de México, CDMX',
@@ -41,95 +43,83 @@ export function SignalMiniCard({ onStart }: { onStart?: () => void }) {
 }
 
 export function SignalProjectCover({ compact = false }: { compact?: boolean }) {
-  const [paused, setPaused] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  const { playing, toggle } = useSignalPlayback()
   return (
     <div className={`signal-cover signal-cover-live${compact ? ' signal-cover-compact' : ''}`} role="group" aria-label="Signal Personalizado: recorrido automático del prototipo mobile">
       <p>Signal Personalizado</p>
       <div className="signal-cover-window" aria-hidden="true" inert>
-        <div className="signal-cover-device"><SignalMobileFlow variant={variants[0]} preview paused={paused} /></div>
+        <div className="signal-cover-device"><SignalMobileFlow variant={variants[0]} preview paused={!playing} /></div>
       </div>
-      {!compact && <button className="signal-cover-pause" type="button" onClick={() => setPaused(value => !value)}>{paused ? 'Reanudar animación' : 'Pausar animación'}</button>}
+      {!compact && <button className="signal-cover-pause" type="button" onClick={toggle}>{!playing ? 'Reanudar animación' : 'Pausar animación'}</button>}
     </div>
   )
 }
 
 function SignalMobileFlow({ variant, preview = false, paused = false }: { variant: Variant; preview?: boolean; paused?: boolean }) {
   const [stage, setStage] = useState<Stage>('entry')
-  const [playing, setPlaying] = useState(true)
+  const { playing, reduced, pause, toggle, restart } = useSignalPlayback()
+  const [revision, setRevision] = useState(0)
   const [accepted, setAccepted] = useState(false)
   const [trial, setTrial] = useState(false)
   const [day, setDay] = useState('1')
   const [address, setAddress] = useState(addresses[0])
-  const [sheet, setSheet] = useState<'date' | 'address' | null>(null)
+  const [sheet, setSheet] = useState<'date' | 'address' | 'legal' | null>(null)
   const [newAddress, setNewAddress] = useState<string | null>(null)
-  const [cursor, setCursor] = useState<{ x: number; y: number; click: boolean } | null>(null)
+  const [cursor, setCursor] = useState<{ stage: Stage; x: number; y: number; click: boolean } | null>(null)
   const phoneRef = useRef<HTMLDivElement>(null)
-  const sheetRef = useRef<HTMLDialogElement>(null)
   const screenRef = useRef<HTMLDivElement>(null)
-  useEffect(() => { screenRef.current?.scrollTo({ top: 0 }) }, [stage])
-  useEffect(() => {
-    const dialog = sheetRef.current
-    if (sheet && dialog && !dialog.open) dialog.showModal()
-    if (!sheet && dialog?.open) dialog.close()
-  }, [sheet])
   const autoPlaying = preview ? !paused : playing
-  // Timers are scoped to the visible stage and cleared on pause, close or navigation.
-  useEffect(() => {
-    if (!autoPlaying || sheet) return
-    const timers: ReturnType<typeof setTimeout>[] = []
-    const after = (ms: number, action: () => void) => timers.push(setTimeout(action, ms))
-    const pointAt = (target: string, click = false) => {
-      const phone = phoneRef.current
-      const control = phone?.querySelector<HTMLElement>(`[data-demo-target="${target}"]`)
-      if (!phone || !control) return
-      const frame = phone.getBoundingClientRect()
-      const rect = control.getBoundingClientRect()
-      const scale = frame.width / phone.offsetWidth
-      setCursor({ x: (rect.left + rect.width / 2 - frame.left) / scale, y: (rect.top + rect.height / 2 - frame.top) / scale, click })
-    }
-    if (stage === 'success' && preview) after(4000, () => { setStage('entry'); setAccepted(false); setTrial(false) })
-    if (stage === 'entry') {
-      after(300, () => pointAt('request'))
-      after(2200, () => pointAt('request', true))
-      after(2900, () => { setCursor(null); setStage('onboarding') })
-    }
-    if (stage === 'onboarding') after(5000, () => setStage('review'))
-    if (stage === 'review') {
-      after(1800, () => screenRef.current?.scrollTo({ top: screenRef.current.scrollHeight, behavior: 'smooth' }))
-      if (variant.id === 'trial') {
-        after(3000, () => pointAt('trial'))
-        after(4200, () => { pointAt('trial', true); setTrial(true) })
+  const createEvents = () => {
+    const events: { at: number; run: () => void }[] = []
+    const after = (at: number, run: () => void) => events.push({ at, run })
+      const pointAt = (target: string, click = false) => {
+        const phone = phoneRef.current
+        const control = phone?.querySelector<HTMLElement>(`[data-demo-target="${target}"]`)
+        if (!phone || !control) return
+        const frame = phone.getBoundingClientRect()
+        const rect = control.getBoundingClientRect()
+        const scale = frame.width / phone.offsetWidth
+        setCursor({ stage, x: (rect.left + rect.width / 2 - frame.left) / scale, y: (rect.top + rect.height / 2 - frame.top) / scale, click })
       }
-      after(variant.id === 'trial' ? 5000 : 3000, () => pointAt('terms'))
-      after(variant.id === 'trial' ? 6200 : 4200, () => { pointAt('terms', true); setAccepted(true) })
-      after(variant.id === 'trial' ? 7200 : 5200, () => pointAt('submit'))
-      after(variant.id === 'trial' ? 8400 : 6400, () => pointAt('submit', true))
-      after(variant.id === 'trial' ? 9100 : 7100, () => { setCursor(null); setStage('success') })
-    }
-    return () => timers.forEach(clearTimeout)
-  }, [autoPlaying, sheet, stage, variant.id, preview])
-  useEffect(() => {
-    if (preview) return
-    const pauseWhenHidden = () => { if (document.hidden) setPlaying(false) }
-    document.addEventListener('visibilitychange', pauseWhenHidden)
-    return () => document.removeEventListener('visibilitychange', pauseWhenHidden)
-  }, [preview])
+      if (stage === 'success' && preview) after(4000, () => { setStage('entry'); setAccepted(false); setTrial(false) })
+      if (stage === 'entry') {
+        after(300, () => pointAt('request'))
+        after(2200, () => pointAt('request', true))
+        after(2900, () => { setCursor(null); setStage('onboarding') })
+      }
+      if (stage === 'onboarding') after(5000, () => setStage('review'))
+      if (stage === 'review') {
+        after(1800, () => screenRef.current?.scrollTo({ top: screenRef.current.scrollHeight, behavior: reduced ? 'instant' : 'smooth' }))
+        if (variant.id === 'trial') {
+          after(3000, () => pointAt('trial'))
+          after(4200, () => { pointAt('trial', true); setTrial(true) })
+        }
+        after(variant.id === 'trial' ? 5000 : 3000, () => pointAt('terms'))
+        after(variant.id === 'trial' ? 6200 : 4200, () => { pointAt('terms', true); setAccepted(true) })
+        after(variant.id === 'trial' ? 7200 : 5200, () => pointAt('submit'))
+        after(variant.id === 'trial' ? 8400 : 6400, () => pointAt('submit', true))
+        after(variant.id === 'trial' ? 9100 : 7100, () => { setCursor(null); setStage('processing') })
+      }
+    if (stage === 'processing') after(2200, () => setStage('success'))
+    return events
+  }
+  useDemoTimeline(`${variant.id}:${stage}:${revision}`, autoPlaying && !sheet, createEvents)
   const reset = () => {
-    setCursor(null); setPlaying(true); setStage('entry'); setAccepted(false); setTrial(false); setDay('1')
+    setCursor(null); restart(); setRevision(value => value + 1); setStage('entry'); setAccepted(false); setTrial(false); setDay('1')
     setAddress(addresses[0]); setSheet(null); setNewAddress(null)
   }
   return (
     <>
       {!preview && <div className="signal-flow-tools">
-        <p aria-live="polite">{({ entry: '1. Minicard', onboarding: '2. Onboarding', review: '3. Revisión y confirmación', success: '4. Confirmación' })[stage]}</p>
+        <p aria-live="polite">{({ entry: '1. Minicard', onboarding: '2. Onboarding', review: '3. Revisión y confirmación', processing: '4. Preparación', success: '5. Confirmación' })[stage]}</p>
         <div className="signal-playback-controls">
-          {stage !== 'success' && <button type="button" onClick={() => setPlaying(value => !value)}>{playing ? 'Pausar' : 'Reproducir'}</button>}
+          {stage !== 'success' && <button type="button" onClick={toggle}>{playing ? 'Pausar' : 'Reproducir'}</button>}
           <button type="button" onClick={reset}>Reiniciar</button>
         </div>
       </div>}
-      <div className={`signal-mobile signal-mobile-${stage}`} ref={phoneRef} data-demo-playing={autoPlaying} data-signal-variant={variant.id} data-stage={stage} onPointerDownCapture={() => setPlaying(false)} onKeyDownCapture={() => setPlaying(false)}>
+      <SignalPhoneViewport preview={preview}><div className={`signal-mobile signal-mobile-${stage}`} ref={phoneRef} data-demo-playing={autoPlaying} data-signal-variant={variant.id} data-stage={stage} onPointerDownCapture={pause} onKeyDownCapture={pause}>
         {stage !== 'entry' && <div className="signal-status"><span>9:30</span><div><Asset name="wifi" /><Asset name="signal" /><Asset name="battery" /></div></div>}
-        <div className="signal-screen-scroll" ref={screenRef}>
+        <div className="signal-phone-base" inert={!!sheet}><SignalScreenContent stage={stage} scrollRef={screenRef} reduced={reduced}>
           {stage === 'entry' && <div className="signal-entry"><SignalMiniCard onStart={preview ? undefined : () => setStage('onboarding')} /></div>}
           {stage === 'onboarding' && (
             <div className="signal-onboarding">
@@ -151,27 +141,26 @@ function SignalMobileFlow({ variant, preview = false, paused = false }: { varian
               </div>
               {variant.id === 'trial' && <label className="signal-trial"><SignalTrialIcon /><div><strong>Ganar hasta {'{n}'}% de cashback con Meli+ gratis</strong><p>{'{n}'} {'{mes/meses}'} de Meli+ gratis!<br />Después, $ {'{meli_price}'}/mes.<br />Cancela cuando quieras.</p></div><input data-demo-target="trial" type="checkbox" role="switch" aria-label="Agregar Meli+ gratis" checked={trial} onChange={e => setTrial(e.target.checked)} /></label>}
               <div className="signal-review-actions">
-                <label className="signal-legal"><input data-demo-target="terms" type="checkbox" checked={accepted} onChange={e => setAccepted(e.target.checked)} /><span>{variant.id === 'trial' ? <>Al pedir, acepto los <span className="signal-legal-link">Términos y Condiciones</span> y la <span className="signal-legal-link">Carátula</span>.</> : <>Acepto los <span className="signal-legal-link">Términos y Condiciones</span> y la <span className="signal-legal-link">Carátula</span>. Autorizo a Mercado Lending, S.A. de C.V. a consultar mis antecedentes crediticios. <span className="signal-legal-link">Revisar autorización</span>.</>}</span></label>
-                <button type="button" className="signal-primary" data-demo-target="submit" disabled={!accepted} onClick={() => setStage('success')}>Pedir tarjeta gratis</button>
+                <label className="signal-legal"><input data-demo-target="terms" type="checkbox" checked={accepted} onChange={e => setAccepted(e.target.checked)} /><span>{variant.id === 'trial' ? <>Al pedir, acepto los <SignalLegalLink onOpen={() => setSheet('legal')}>Términos y Condiciones</SignalLegalLink> y la <SignalLegalLink onOpen={() => setSheet('legal')}>Carátula</SignalLegalLink>.</> : <>Acepto los <SignalLegalLink onOpen={() => setSheet('legal')}>Términos y Condiciones</SignalLegalLink> y la <SignalLegalLink onOpen={() => setSheet('legal')}>Carátula</SignalLegalLink>. Autorizo a Mercado Lending, S.A. de C.V. a consultar mis antecedentes crediticios. <SignalLegalLink onOpen={() => setSheet('legal')}>Revisar autorización</SignalLegalLink>.</>}</span></label>
+                <button type="button" className="signal-primary" data-demo-target="submit" disabled={!accepted} onClick={() => setStage('processing')}>Pedir tarjeta gratis</button>
               </div>
             </div>
           )}
-          {stage === 'success' && <div className="signal-success" role="status"><h4>¡Listo! Ya tienes tu tarjeta de crédito</h4><p>Usa tu tarjeta digital mientras te entregamos tu tarjeta física.</p>{variant.id === 'trial' && trial && <p className="signal-success-trial">Meli+ agregado a tu tarjeta.</p>}</div>}
-        </div>
+          {stage === 'processing' && <div className="signal-processing" role="status" aria-label="Preparando tu tarjeta"><div className="signal-loading" /></div>}
+          {stage === 'success' && <div className="signal-success" role="status"><h4>¡Listo! Ya tienes tu tarjeta de crédito</h4><p>Usa tu tarjeta digital mientras te entregamos tu tarjeta física.</p></div>}
+        </SignalScreenContent></div>
         {stage !== 'entry' && <div className="signal-home-indicator" />}
-        {autoPlaying && cursor && <div className={`signal-demo-cursor${cursor.click ? ' signal-demo-click' : ''}`} style={{ left: cursor.x, top: cursor.y }} aria-hidden="true">
+        {autoPlaying && cursor?.stage === stage && <div className={`signal-demo-cursor${cursor.click ? ' signal-demo-click' : ''}`} style={{ left: cursor.x, top: cursor.y }} aria-hidden="true">
           <span className="signal-demo-ripple" />
           <svg width="28" height="34" viewBox="0 0 28 34" fill="none"><path d="M3 2L24 20L14 21L10 31L3 2Z" fill="white" stroke="#17172b" strokeWidth="2" strokeLinejoin="round" /></svg>
         </div>}
-      </div>
+      <SignalSheet open={!!sheet} title={sheet === 'legal' ? 'Referencia legal del prototipo' : sheet === 'date' ? 'Elige la fecha de pago' : '¿Dónde quieres recibir tu tarjeta?'} onClose={() => setSheet(null)} lang="es-MX" large={sheet === 'address'}>{sheet === 'legal' ? <SignalLegalReference href={`${figma}?node-id=${variant.prototype}`} /> : <>        {sheet === 'date' ? <><p>Tendrás hasta este día de cada mes para pagar tu estado de cuenta sin intereses.</p>{['1', '7', '15'].map(value => <label key={value}><input type="radio" name="payment-day" checked={day === value} onChange={() => { setDay(value); setSheet(null) }} />Día {value}</label>)}</> : <>{addresses.map(value => <label key={value}><input type="radio" name="shipping-address" checked={address === value} onChange={() => { setAddress(value); setSheet(null) }} />{value}</label>)}{newAddress === null ? <button type="button" className="signal-add-address" onClick={() => setNewAddress('')}><Asset name="add" />Agregar otra dirección <Asset name="arrow-right" /></button> : <form onSubmit={e => { e.preventDefault(); if (newAddress.trim()) { setAddress(newAddress.trim()); setSheet(null); setNewAddress(null) } }}><label className="signal-new-address">Otra dirección<input required value={newAddress} onChange={e => setNewAddress(e.target.value)} /></label><button type="submit" className="signal-primary">Guardar dirección</button></form>}</>}
+</>}</SignalSheet></div></SignalPhoneViewport>
       {!preview && <p className="signal-playback-status" role="status">{stage === 'success' ? 'Recorrido finalizado. Podés reiniciarlo.' : playing ? 'Reproducción automática · Simulación' : 'En pausa · Podés explorar o reanudar'}</p>}
-      {!preview && stage === 'onboarding' && <button type="button" className="signal-external-next" onClick={() => { setPlaying(false); setStage('review') }}>Avanzar a la revisión</button>}
-      <dialog ref={sheetRef} className="signal-sheet" aria-label={sheet === 'date' ? 'Elige la fecha de pago' : '¿Dónde quieres recibir tu tarjeta?'} onCancel={e => { e.stopPropagation(); setSheet(null) }}>
-        <div className="signal-sheet-handle" />
-        <h4>{sheet === 'date' ? 'Elige la fecha de pago' : '¿Dónde quieres recibir tu tarjeta?'}</h4>
-        {sheet === 'date' ? <><p>Tendrás hasta este día de cada mes para pagar tu estado de cuenta sin intereses.</p>{['1', '7', '15'].map(value => <label key={value}><input type="radio" name="payment-day" checked={day === value} onChange={() => { setDay(value); setSheet(null) }} />Día {value}</label>)}</> : <>{addresses.map(value => <label key={value}><input type="radio" name="shipping-address" checked={address === value} onChange={() => { setAddress(value); setSheet(null) }} />{value}</label>)}{newAddress === null ? <button type="button" className="signal-add-address" onClick={() => setNewAddress('')}><Asset name="add" />Agregar otra dirección <Asset name="arrow-right" /></button> : <form onSubmit={e => { e.preventDefault(); if (newAddress.trim()) { setAddress(newAddress.trim()); setSheet(null); setNewAddress(null) } }}><label className="signal-new-address">Otra dirección<input required value={newAddress} onChange={e => setNewAddress(e.target.value)} /></label><button type="submit" className="signal-primary">Guardar dirección</button></form>}</>}
-        <button type="button" className="signal-sheet-close" onClick={() => setSheet(null)}>Cerrar</button>
-      </dialog>
+      {!preview && (stage === 'onboarding' || stage === 'success') && <p className="signal-playback-status">El video original de esta pantalla está pendiente de incorporar. <a href={`${figma}?node-id=${variant.prototype}`} target="_blank" rel="noreferrer">Ver animación en Figma ↗</a></p>}
+      {!preview && stage === 'processing' && !playing && <button className="signal-external-next" type="button" onClick={() => setStage('success')}>Ver confirmación</button>}
+      {!preview && stage === 'onboarding' && <button type="button" className="signal-external-next" onClick={() => { pause(); setStage('review') }}>Avanzar a la revisión</button>}
+
     </>
   )
 }
