@@ -58,3 +58,10 @@ button.signal-br-benefits-link { cursor: pointer; }
 .signal-br-phone.signal-br-stage-onboarding,.signal-br-phone.signal-br-stage-processing,.signal-br-phone.signal-br-stage-success { background: #080e16; }
 .signal-mobile.signal-br-phone { position: relative; inset: auto; }
 .signal-br-progress::after { animation-timing-function: linear; }
+
+/* Full source canvas for the original MLB confirmation, preserving the phone. */
+.signal-br-stage-processing>.signal-phone-base,.signal-br-stage-success>.signal-phone-base { position: absolute; inset: 0; }
+.signal-br-stage-processing>.signal-status,.signal-br-stage-success>.signal-status { position: relative; z-index: 3; pointer-events: none; }
+.signal-br-phone.signal-br-stage-processing>.signal-home-indicator,.signal-br-phone.signal-br-stage-success>.signal-home-indicator { position: absolute; z-index: 3; bottom: 10px; left: 126px; margin: 0; pointer-events: none; }
+.signal-br-stage-processing,.signal-br-stage-success,.signal-br-stage-processing .signal-screen-scroll,.signal-br-stage-success .signal-screen-scroll { overflow: clip; }
+.signal-br-stage-processing .signal-pre-congrats-dimmer { background: rgba(40,40,52,.6); }
