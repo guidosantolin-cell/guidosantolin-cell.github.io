@@ -186,3 +186,23 @@
 @media(prefers-reduced-motion:reduce) { .signal-video-title,.signal-video-subtitle { animation-name: signal-video-text-fade; } }
 @keyframes signal-video-text-fade { from { opacity: 0; } to { opacity: 1; } }
 .signal-mobile-onboarding,.signal-mobile-onboarding .signal-screen-scroll { overflow: clip; }
+
+/* Original pre-congrats / FESTEJO MLM 2026, inside the unchanged phone canvas. */
+.signal-mobile-processing>.signal-phone-base,.signal-mobile-success>.signal-phone-base { position: absolute; inset: 0; }
+.signal-mobile-processing>.signal-status,.signal-mobile-success>.signal-status { position: relative; z-index: 3; pointer-events: none; }
+.signal-mobile-processing>.signal-home-indicator,.signal-mobile-success>.signal-home-indicator { position: absolute; z-index: 3; bottom: 10px; left: 126px; margin: 0; pointer-events: none; }
+.signal-mobile-processing,.signal-mobile-success,.signal-mobile-processing .signal-screen-scroll,.signal-mobile-success .signal-screen-scroll { overflow: clip; }
+.signal-congrats-title { top: 544px; }
+.signal-congrats-subtitle { top: 628px; font-weight: 400; white-space: normal; animation-delay: 2500ms; animation-duration: 500ms; animation-name: signal-congrats-subtitle-enter; }
+.signal-video-congrats[data-ended="true"] .signal-video-progress>span { animation: none; transform: scaleX(1); }
+.signal-video-congrats[data-failed="true"] .signal-video-title,.signal-video-congrats[data-failed="true"] .signal-video-subtitle { animation: none; opacity: 1; }
+.signal-pre-congrats { position: relative; width: 360px; height: 800px; overflow: clip; background: #080e16; }
+.signal-pre-congrats>img { position: absolute; inset: 0; width: 360px; height: 800px; object-fit: cover; }
+.signal-pre-congrats-dimmer { position: absolute; inset: 0; background: rgba(37,37,55,.6); }
+.signal-pre-congrats>h4 { position: absolute; top: 550px; left: 16px; width: 328px; font-size: 28px; line-height: 34px; font-weight: 700; text-align: center; animation: signal-pre-congrats-text 500ms 1ms cubic-bezier(.05,.7,.1,1) both; }
+.signal-pre-congrats .signal-video-progress { width: 320px; left: 20px; background: #3f415f; }
+.signal-pre-congrats .signal-video-progress>span { animation-duration: 3000ms; background: #434ce4; }
+[data-demo-playing="false"] .signal-pre-congrats>h4,[data-demo-playing="false"] .signal-pre-congrats .signal-video-progress>span { animation-play-state: paused; }
+@keyframes signal-congrats-subtitle-enter { from { opacity: 0; transform: translateY(228px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes signal-pre-congrats-text { from { opacity: 0; transform: translateY(234px); } to { opacity: 1; transform: translateY(0); } }
+@media(prefers-reduced-motion:reduce) { .signal-congrats-subtitle,.signal-pre-congrats>h4 { animation-name: signal-video-text-fade; } }
