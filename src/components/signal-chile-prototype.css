@@ -1,0 +1,27 @@
+/* Regional cards share three equal desktop columns; country headings stay distinct. */
+.signal-regional-gallery { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; margin-top: 24px; }
+.signal-regional-country { min-width: 0; display: grid; grid-template-rows: subgrid; grid-row: span 4; }
+.signal-regional-chile { grid-column: span 2; }
+.signal-regional-country .signal-gallery { margin-top: 8px; grid-template-columns: minmax(0,1fr); }
+.signal-regional-chile .signal-gallery { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.signal-regional-country .signal-gallery article>p { min-height: 60px; }
+.signal-chile-source-note { font-size: 11px; line-height: 16px; color: #737373; }
+.signal-cl-mini .signal-mini-offer { width: 184px; }
+.signal-cl-mini .signal-mini-footer { gap: 8px; }
+.signal-cl-cashback { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+.signal-cl-cashback img { width: 42px; height: 16px; }
+.signal-cl-actions .signal-legal { margin-bottom: 16px; }
+.signal-cl-actions .signal-legal p { margin: 0; font-size: 12px; line-height: 16px; }
+.signal-cl-actions .signal-legal-link { font-size: inherit; line-height: inherit; }
+.signal-video-onboarding-mlc .signal-video-title { top: 565px; }
+.signal-video-onboarding-mlc .signal-video-subtitle { top: 656px; animation-delay: 2500ms; animation-duration: 500ms; }
+.signal-video-congrats-mlc .signal-congrats-title { top: 565px; }
+.signal-video-congrats-mlc .signal-congrats-subtitle { top: 678px; }
+@media(max-width:767px) {
+  .signal-regional-gallery { grid-template-columns: minmax(0,1fr); gap: 32px; }
+  .signal-regional-country { display: block; grid-row: auto; grid-column: auto; }
+  .signal-regional-country .signal-gallery { margin-top: 24px; }
+  .signal-regional-country .signal-gallery article>p { min-height: 0; }
+  .signal-chile-source-note { margin-top: 16px; }
+}
+@media(max-width:639px) { .signal-regional-chile .signal-gallery { grid-template-columns: minmax(0,1fr); } }

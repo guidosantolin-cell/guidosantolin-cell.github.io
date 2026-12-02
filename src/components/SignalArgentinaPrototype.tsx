@@ -27,15 +27,15 @@ function ArgentinaMiniCard({ onStart }: { onStart?: () => void }) {
 }
 
 /** Localized Home context uses the Argentine banking and navigation frames. */
-function ArgentinaHome({ children }: { children: ReactNode }) {
-  return <div className="signal-home signal-home-br signal-home-ar" aria-label="Home de Mercado Pago · Argentina">
+export function SignalRegionalHome({ children, chile = false }: { children: ReactNode; chile?: boolean }) {
+  return <div className="signal-home signal-home-br signal-home-ar" aria-label={`Home de Mercado Pago · ${chile ? "Chile" : "Argentina"}`}>
     <Asset name="br-background" folder="home" />
     <div className="signal-home-status" aria-hidden="true"><span>9:30</span><Asset folder="home" name="br-camera" /><div className="signal-home-status-icons"><Asset folder="home" name="br-wifi" /><Asset folder="home" name="br-signal" /><Asset folder="home" name="br-battery" /></div></div>
     <div className="signal-home-header" aria-hidden="true"><div className="signal-home-profile"><img src={`${assets}/home/br-avatar.png`} alt="" /><strong>Hola, Andrés</strong></div><div className="signal-home-header-icons"><span><Asset folder="home" name="br-search" /></span><span><Asset folder="home" name="br-notifications" /></span></div></div>
     <div className="signal-home-content">
       <div className="signal-home-banking" aria-label="Saldo de ejemplo"><div className="signal-home-tabs"><span className="signal-home-tab-active">Pesos<Asset folder="home" name="corner" /></span>{['Dólares', 'Reservas', 'Inversiones'].map(tab => <span key={tab}>{tab}</span>)}</div>
         <div className="signal-home-bank-panel"><div className="signal-home-balance-row"><div className="signal-home-money"><span>$ 0</span><Asset folder="home" name="visibility" /></div><span className="signal-home-textlink">Entrar<Asset folder="home" name="arrow" /></span></div>
-          <div className="signal-ar-income"><span>Hacé rendir tu dinero al <strong>29,9%</strong></span><span>Empezar</span></div>
+          {!chile && <div className="signal-ar-income"><span>Hacé rendir tu dinero al <strong>29,9%</strong></span><span>Empezar</span></div>}
           <div className="signal-ar-shortcuts" aria-hidden="true"><span><Asset folder="mla" name="deposit" />Ingresar</span><span><Asset folder="mla" name="transfer" />Transferir</span><span><Asset folder="mla" name="alias" />Tus alias</span></div>
         </div>
       </div>
@@ -75,7 +75,7 @@ function ArgentinaFlow() {
     <SignalPhoneViewport><div ref={phoneRef} className={`signal-mobile signal-mobile-${stage} signal-ar-phone`} data-ar-stage={stage} data-demo-playing={playing} lang="es-AR" onPointerDownCapture={pause} onKeyDownCapture={pause}>
       {stage !== 'entry' && <div className="signal-status"><span>9:30</span><div><Asset name="wifi" /><Asset name="signal" /><Asset name="battery" /></div></div>}
       <div className="signal-phone-base" inert={!!sheet}><SignalScreenContent stage={stage} scrollRef={scrollRef} reduced={reduced}>
-        {stage === 'entry' && <ArgentinaHome><ArgentinaMiniCard onStart={() => { setStage('onboarding'); if (!reduced) play() }} /></ArgentinaHome>}
+        {stage === 'entry' && <SignalRegionalHome><ArgentinaMiniCard onStart={() => { setStage('onboarding'); if (!reduced) play() }} /></SignalRegionalHome>}
         {stage === 'onboarding' && <SignalVideoOnboarding key={revision} market="mla" playing={playing} onComplete={() => setStage('review')} onSkip={() => { setStage('review'); if (!reduced) play() }} onPlaybackBlocked={pause} />}
         {stage === 'review' && <div className="signal-ar-review"><div className="signal-review-nav"><button type="button" className="signal-icon-button" aria-label="Volver al onboarding" onClick={() => setStage('onboarding')}><Asset name="back" /></button></div><h4>Vas a tener<br />$ 10.000 de límite</h4>
           <div className="signal-ar-fields"><div className="signal-detail"><Asset name="present" /><div><p>Beneficios de la tarjeta</p><strong>3 cuotas sin interés en Mercado Libre y al comprar en comercios con Mercado Pago</strong></div></div>
@@ -105,8 +105,8 @@ export function SignalArgentinaPrototypeGallery() {
   const [open, setOpen] = useState(false)
   const dialogRef = useRef<HTMLDialogElement>(null)
   useEffect(() => { const dialog = dialogRef.current; if (open && dialog && !dialog.open) dialog.showModal(); if (!open && dialog?.open) dialog.close() }, [open])
-  return <div className="mt-12" aria-labelledby="signal-argentina-title"><h3 id="signal-argentina-title" className="text-lg font-semibold text-neutral-900">Mobile · Argentina (MLA) · Mercado Pago</h3><p className="mt-2 text-sm text-neutral-600">Caso BAU: beneficio personalizado de Jumbo, revisión de la solicitud y confirmación. Recorrido automático con cursor, videos originales de Figma, pausa y navegación manual. Los datos y beneficios son ejemplos; esta simulación no solicita tarjetas.</p>
-    <div className="signal-gallery"><article><h4>BAU</h4><p>Beneficio personalizado para adquirir la tarjeta de crédito en Argentina.</p><div className="signal-gallery-preview"><div className="signal-home-preview" aria-hidden="true" inert><div className="signal-phone-shell"><ArgentinaHome><ArgentinaMiniCard /></ArgentinaHome></div></div></div><button type="button" className="signal-open-prototype" onClick={() => setOpen(true)}>Reproducir BAU</button><div className="signal-source-links"><a href={source} target="_blank" rel="noreferrer">Flujo en Figma ↗</a></div></article></div>
+  return <div className="signal-regional-country signal-regional-argentina" aria-labelledby="signal-argentina-title"><h3 id="signal-argentina-title" className="text-lg font-semibold text-neutral-900">Mobile · Argentina (MLA) · Mercado Pago</h3><p className="mt-2 text-sm text-neutral-600">Beneficio personalizado de Jumbo. Disponible para usuarios BAU.</p>
+    <div className="signal-gallery"><article><h4>BAU</h4><p>Beneficio personalizado para adquirir la tarjeta de crédito en Argentina.</p><div className="signal-gallery-preview"><div className="signal-home-preview" aria-hidden="true" inert><div className="signal-phone-shell"><SignalRegionalHome><ArgentinaMiniCard /></SignalRegionalHome></div></div></div><button type="button" className="signal-open-prototype" onClick={() => setOpen(true)}>Reproducir BAU</button><div className="signal-source-links"><a href={source} target="_blank" rel="noreferrer">Flujo en Figma ↗</a></div></article></div>
     <dialog ref={dialogRef} className="signal-proto-dialog signal-ar-dialog" aria-label="Prototipo Signal Personalizado MLA BAU" onCancel={() => setOpen(false)} onClick={e => { if (e.target === e.currentTarget) setOpen(false) }}><div className="signal-dialog-header"><h3>BAU · MLA · Mercado Pago</h3><button type="button" onClick={() => setOpen(false)}>Cerrar</button></div>{open && <ArgentinaFlow />}</dialog>
   </div>
 }
