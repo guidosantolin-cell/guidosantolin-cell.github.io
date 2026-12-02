@@ -195,7 +195,7 @@ export const projects: CaseStudy[] = [
       },
       {
         title: 'Mi rol y colaboración',
-        body: 'Diseñé el componente para comunicar beneficios personalizados y definí la experiencia de usuario asociada. Elaboré una guía para los equipos de IT que unifica los criterios de redacción y documenta los requisitos técnicos de implementación. Trabajé de forma interdisciplinaria con los equipos involucrados en los distintos mercados y experiencias para acordar esos criterios.',
+        body: 'Diseñé el componente para comunicar beneficios personalizados y definí la experiencia de usuario asociada. Elaboré una guía para los equipos de IT que unifica los criterios de redacción y documenta los requisitos técnicos de implementación. Trabajé de forma interdisciplinaria con los equipos involucrados en los distintos mercados y experiencias para acordar esos criterios. Además, el uso de IA nos permitió reducir drásticamente el tiempo de exploración de alternativas y concentrarnos en acelerar el desarrollo de los componentes a intervenir.',
       },
       {
         title: 'Decisiones principales',
