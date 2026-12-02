@@ -1,0 +1,38 @@
+.signal-ai-explorations { margin-top: 24px; border: 1px solid #dedfe8; border-radius: 20px; overflow: clip; background: #f8f9fc; }
+.signal-exploration-top { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding: 20px 20px 16px; }
+.signal-exploration-top>span { color: #626580; font-size: 10px; line-height: 16px; letter-spacing: .09em; font-weight: 600; }
+.signal-ai-explorations button,.signal-ai-explorations a { cursor: pointer; }
+.signal-exploration-top>button,.signal-exploration-toolbar>button,.signal-exploration-footer a,.signal-exploration-dialog a,.signal-exploration-dialog-header>button { color: #434ce4; font-size: 12px; font-weight: 600; }
+.signal-exploration-choices { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; padding: 0 20px; }
+.signal-exploration-choices>button { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 6px; border: 1px solid #dedfe8; border-radius: 10px; color: #626580; font-size: 12px; font-weight: 600; background: white; transition: color 150ms linear,background 150ms linear,border-color 150ms linear; }
+.signal-exploration-choices>button>span { font-size: 10px; opacity: .65; }
+.signal-exploration-choices>button[aria-pressed="true"] { background: #434ce4; color: white; border-color: #434ce4; }
+.signal-exploration-description { padding: 20px 20px 12px; min-height: 114px; }
+.signal-exploration-description h3 { font-size: 18px; line-height: 24px; color: #252537; font-weight: 600; }
+.signal-exploration-description p { margin-top: 6px; font-size: 14px; line-height: 20px; color: #626580; }
+.signal-exploration-toolbar,.signal-exploration-dialog-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 0 20px 16px; }
+.signal-exploration-controls { display: inline-flex; padding: 3px; border: 1px solid #dedfe8; border-radius: 9px; background: #f0f1f6; gap: 2px; }
+.signal-exploration-controls button { padding: 5px 10px; font-size: 12px; line-height: 16px; color: #626580; border-radius: 6px; }
+.signal-exploration-controls button[aria-pressed="true"] { background: white; color: #252537; box-shadow: 0 1px 3px #25253715; }
+.signal-exploration-canvas-host { width: 100%; padding: 0 16px; }
+.signal-exploration-crop { position: relative; margin: auto; overflow: clip; background: white; border-radius: 8px; }
+.signal-exploration-art { position: absolute; transform-origin: top left; background: white; animation: signal-exploration-fade 150ms linear both; }
+.signal-exploration-art>div { height: 100%; width: 100%; }
+.signal-exploration-progress { height: 3px; margin: 16px 20px 0; background: #e3e5f3; border-radius: 2px; overflow: hidden; }
+.signal-exploration-progress>span { display: block; height: 100%; background: #434ce4; transform-origin: left; animation: signal-exploration-progress 7000ms linear both; }
+.signal-ai-explorations[data-playing="false"] .signal-exploration-progress>span { animation-play-state: paused; }
+.signal-exploration-footer { display: flex; align-items: start; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 16px 20px 20px; }
+.signal-exploration-footer p { flex: 1; min-width: 180px; color: #626580; font-size: 11px; line-height: 16px; }
+.signal-exploration-footer a { text-decoration: underline; text-underline-offset: 3px; }
+.signal-exploration-dialog { position: fixed; inset: 0; margin: auto; width: min(1280px,calc(100vw - 24px)); max-width: none; max-height: calc(100dvh - 24px); padding: 0 0 16px; border: 1px solid #dedfe8; border-radius: 18px; background: #f8f9fc; overflow-y: auto; }
+.signal-exploration-dialog::backdrop { background: #13152bb8; backdrop-filter: blur(4px); }
+.signal-exploration-dialog-header { display: flex; align-items: center; justify-content: space-between; padding: 20px; gap: 16px; }
+.signal-exploration-dialog-header h3 { font-weight: 600; color: #252537; font-size: 16px; }
+.signal-exploration-dialog-toolbar { padding-block: 16px; }
+.signal-exploration-dialog-toolbar h4 { font-size: 14px; font-weight: 600; color: #252537; }
+.signal-exploration-dialog-source { display: block; width: fit-content; margin: 16px 20px 0 auto; }
+.signal-ai-explorations :is(button,a):focus-visible { outline: 2px solid #434ce4; outline-offset: 3px; }
+@keyframes signal-exploration-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes signal-exploration-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media(max-width:639px) { .signal-exploration-choices { padding-inline: 12px; gap: 5px; } .signal-exploration-choices>button { font-size: 11px; } .signal-exploration-choices>button>span { display: none; } .signal-exploration-description { min-height: 154px; } .signal-exploration-toolbar { padding-inline: 12px; } }
+@media(prefers-reduced-motion:reduce) { .signal-exploration-art,.signal-exploration-progress>span { animation: none; } .signal-exploration-choices>button { transition: none; } }

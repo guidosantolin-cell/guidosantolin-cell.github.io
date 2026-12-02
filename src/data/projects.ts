@@ -70,6 +70,7 @@ export type FirstSteps = {
 }
 
 export type CustomSection = {
+  signalAiExplorations?: boolean
   title: string
   body?: string
   items?: string[]
@@ -205,6 +206,11 @@ export const projects: CaseStudy[] = [
           'Intervenimos tres instancias: la minicard, el onboarding y la revisión y confirmación.',
           'Para cada instancia, acordamos lineamientos de contenido, diseño y comportamiento, consolidados con las necesidades técnicas en un único documento de consulta.',
         ],
+      },
+      {
+        title: 'Exploración de alternativas con IA',
+        body: 'Usamos IA para acelerar el brainstorming y explorar distintas ubicaciones y formatos del beneficio personalizado. Trabajamos con exploraciones de baja fidelidad para comparar alternativas rápidamente, definir qué componente incorporar y concentrar el esfuerzo en su desarrollo.',
+        signalAiExplorations: true,
       },
       {
         title: 'Del beneficio central al detalle',
