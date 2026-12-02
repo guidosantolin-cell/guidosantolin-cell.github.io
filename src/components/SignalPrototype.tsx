@@ -6,6 +6,7 @@ import { SignalPhoneViewport, SignalScreenContent, SignalSheet, SignalLegalLink,
 import { useEffect, useRef, useState } from 'react'
 import { SignalTrialIcon } from './SignalTrialIcon'
 import './signal-prototype.css'
+import { SignalArgentinaPrototypeGallery } from './SignalArgentinaPrototype'
 import { SignalBrazilPrototypeGallery } from './SignalBrazilPrototype'
 
 const assets = '/case-studies/signal-personalizado/assets'
@@ -184,6 +185,7 @@ export function SignalPrototypeGallery() {
       </div>
       <p className="mt-4 text-xs text-neutral-500">Onboarding y confirmación con los videos originales de Figma. Reproducción automática sin sonido, con opción de pausa y navegación manual.</p>
       <SignalBrazilPrototypeGallery />
+      <SignalArgentinaPrototypeGallery />
       <dialog ref={dialogRef} className="signal-proto-dialog" aria-label={`Prototipo Signal Personalizado ${active?.title ?? ''}`} onCancel={() => setActive(null)} onClick={e => { if (e.target === e.currentTarget) setActive(null) }}>
         <div className="signal-dialog-header"><h3>{active?.title} · MLM · Mercado Pago</h3><button type="button" onClick={() => setActive(null)}>Cerrar</button></div>
         {active && <SignalMobileFlow key={active.id} variant={active} />}
