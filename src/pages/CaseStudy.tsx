@@ -1,5 +1,6 @@
 import { useParams, Link } from 'react-router-dom'
 import { projects, accentClasses, type PrototypeGroup } from '../data/projects'
+import { lazy, Suspense } from 'react'
 import { RichText } from '../components/RichText'
 import { MatrixScanTable } from '../components/MatrixScanTable'
 import { WorkProcessSteps } from '../components/WorkProcessSteps'
@@ -13,6 +14,8 @@ import { MinicardFeedbackCover } from '../components/MinicardFeedbackCover'
 import { HandCardCover } from '../components/HandCardCover'
 import { StaggerReveal } from '../components/StaggerReveal'
 import { SignalProjectCover, SignalPrototypeGallery } from '../components/SignalPrototype'
+
+const SignalAiExplorations = lazy(() => import('../components/SignalAiExplorations').then(module => ({ default: module.SignalAiExplorations })))
 
 export function CaseStudy() {
   const { slug } = useParams()
@@ -218,6 +221,7 @@ export function CaseStudy() {
                   ))}
                 </ul>
               )}
+              {section.signalAiExplorations && <Suspense fallback={<p className="mt-6 text-sm text-neutral-500">Cargando exploraciones…</p>}><SignalAiExplorations /></Suspense>}
               {section.video && (
                 <div className="mt-3">
                   <Filmstrip
