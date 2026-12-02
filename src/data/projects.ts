@@ -213,7 +213,7 @@ export const projects: CaseStudy[] = [
       {
         title: 'Alcance de la entrega',
         body: 'El handoff abarcó México, Brasil, Argentina y Chile, tanto para Mercado Pago como para Mercado Libre, en desktop y mobile. Contempló BAU, Free Trial, Meli+ y microtarjeta.',
-        note: 'Esta publicación presenta los ejemplos Mobile de México (MLM) y Brasil (MLB) para Mercado Pago: BAU, Free Trial y Meli+ en cada mercado. Los otros mercados, plataformas y casos forman parte del alcance de la entrega, pero todavía no se incorporaron sus materiales a este caso.',
+        note: 'Esta publicación presenta los ejemplos Mobile para Mercado Pago de México (MLM) y Brasil (MLB), con BAU, Free Trial y Meli+ en cada mercado, y de Argentina (MLA), únicamente para usuarios BAU. Los otros mercados, plataformas y casos forman parte del alcance de la entrega, pero todavía no se incorporaron sus materiales a este caso.',
       },
       {
         title: 'Aprendizajes y continuidad',

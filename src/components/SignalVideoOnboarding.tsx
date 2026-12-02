@@ -4,7 +4,8 @@ import { useDemoTimeline } from './signalPlayback'
 const assets = '/case-studies/signal-personalizado/assets'
 
 /** Original Figma reveal; overlays follow its 2s delay and 5s screen duration. */
-export function SignalVideoOnboarding({ playing, onComplete, onSkip, onPlaybackBlocked }: {
+export function SignalVideoOnboarding({ playing, onComplete, onSkip, onPlaybackBlocked, market = 'mlm' }: {
+  market?: 'mlm' | 'mla'
   playing: boolean
   onComplete: () => void
   onSkip: () => void
@@ -29,18 +30,18 @@ export function SignalVideoOnboarding({ playing, onComplete, onSkip, onPlaybackB
     return () => { cancelled = true }
   }, [playing, ready, failed])
 
-  useDemoTimeline('mlm-onboarding-video', running, () => [{ at: 5000, run: onComplete }])
+  useDemoTimeline(`${market}-onboarding-video`, running, () => [{ at: 5000, run: onComplete }])
 
-  return <div className="signal-video-onboarding" data-playing={running} aria-busy={!ready && !failed}>
+  return <div className={`signal-video-onboarding signal-video-onboarding-${market}`} data-playing={running} aria-busy={!ready && !failed}>
     <video ref={video} className="signal-onboarding-video" muted playsInline preload="auto"
-      poster={`${assets}/video/mlm-reveal-poster.png`} aria-label="Presentación animada de la tarjeta de crédito Mercado Pago"
+      poster={`${assets}/video/${market}-reveal-poster.png`} aria-label="Presentación animada de la tarjeta de crédito Mercado Pago"
       onLoadedData={() => setReady(true)} onPlaying={() => setBuffering(false)} onWaiting={() => setBuffering(true)}
       onError={() => { setFailed(true); blocked.current?.() }}>
-      <source src={`${assets}/video/mlm-reveal.mp4`} type="video/mp4" />
+      <source src={`${assets}/video/${market}-reveal.mp4`} type="video/mp4" />
     </video>
     <button type="button" className="signal-icon-button signal-skip" aria-label="Omitir presentación" onClick={onSkip}><img src={`${assets}/close.svg`} alt="" /></button>
-    <h4 className="signal-video-title">Hasta 50% OFF en tenis Reebook</h4>
-    <p className="signal-video-subtitle">Beneficio exclusivo lunes y jueves.</p>
+    <h4 className="signal-video-title">{market === 'mla' ? <>Hasta 50% OFF en<br />tienda online de Jumbo</> : 'Hasta 50% OFF en tenis Reebook'}</h4>
+    <p className="signal-video-subtitle">{market === 'mla' ? 'Beneficio exclusivo todos los lunes.' : 'Beneficio exclusivo lunes y jueves.'}</p>
     <div className="signal-video-progress" aria-hidden="true"><span /></div>
     {failed && <p className="signal-video-error" role="alert">No se pudo cargar el video. Podés omitir la presentación y continuar.</p>}
   </div>

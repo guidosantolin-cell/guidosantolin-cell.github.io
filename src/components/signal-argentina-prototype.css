@@ -1,0 +1,36 @@
+.signal-ar-mini .signal-mini-art img { left: 8.32px; top: -80.3px; width: 155.392px; height: 212.296px; }
+.signal-ar-mini .signal-mini-offer { width: 170px; padding: 24px 16px 16px; }
+.signal-ar-mini .signal-mini-label { gap: 6px; }
+.signal-home-ar>img:first-child { position: absolute; top: 52px; left: 0; }
+.signal-home-ar .signal-home-status>img { position: absolute; top: 18px; left: 168px; }
+.signal-home-ar .signal-home-content { top: 116px; gap: 32px; }
+.signal-home-ar .signal-home-bank-panel { padding: 16px; gap: 16px; }
+.signal-home-ar .signal-home-tabs>span { padding-inline: 10px; }
+.signal-ar-income { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 16px; min-height: 64px; border-radius: 20px; background: #defade; font-size: 12px; line-height: 16px; }
+.signal-ar-income>span:last-child { padding: 8px 12px; background: #434ce4; border-radius: 8px; color: white; font-weight: 600; }
+.signal-ar-shortcuts { display: flex; gap: 8px; }
+.signal-ar-shortcuts>span { display: flex; flex: 1; min-height: 88px; flex-direction: column; gap: 8px; justify-content: center; align-items: center; color: #434ce4; background: #e9f1ff; border-radius: 20px; font-size: 12px; }
+.signal-ar-shortcuts img { width: 24px; height: 24px; }
+.signal-home-ar .signal-home-nav-pix>span { background: #434ce4; box-shadow: 0 0 12px rgba(67,76,228,.6); }
+.signal-home-ar .signal-home-nav-pix img { filter: none; }
+.signal-home-ar .signal-home-nav-icon>img { width: 19.5px; height: 15.5px; }
+.signal-home-ar .signal-home-money>img { width: 20px; height: 20px; }
+.signal-ar-phone .signal-ar-review { min-height: 768px; display: flex; flex-direction: column; }
+.signal-ar-review>h4 { margin: 20px 16px 24px; font-size: 24px; line-height: 28px; font-weight: 700; }
+.signal-ar-fields { display: flex; flex-direction: column; gap: 8px; }
+.signal-ar-fields>.signal-detail { padding: 16px; }
+.signal-ar-fields .signal-detail-edit { grid-template-columns: 20px minmax(0,1fr) auto; }
+.signal-ar-free-icon { width: 20px; height: 20px; border: 1px solid currentColor; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 10px; }
+.signal-ar-actions { margin-top: auto; padding: 20px 16px 16px; }
+.signal-ar-actions>p { font-size: 12px; line-height: 16px; color: #9292b0; margin-bottom: 16px; }
+.signal-ar-actions .signal-legal-link { font-size: inherit; line-height: inherit; }
+.signal-video-onboarding-mla .signal-video-title { top: 565px; }
+.signal-video-onboarding-mla .signal-video-subtitle { top: 656px; animation-delay: 2500ms; animation-duration: 500ms; }
+.signal-video-congrats-mla .signal-congrats-title { top: 560px; }
+.signal-video-congrats-mla .signal-congrats-subtitle { top: 678px; }
+.signal-ar-pre .signal-video-progress>span { animation-duration: 800ms; }
+/* Only the content scroller may move; motion/focus must not scroll the phone. */
+.signal-ar-phone,.signal-ar-phone>.signal-phone-base,.signal-ar-phone .signal-screen-stack,.signal-ar-phone .signal-video-onboarding { overflow: clip; }
+.signal-home-ar .signal-home-nav-pix img { filter: invert(1); }
+.signal-ar-shortcuts img { filter: brightness(0) saturate(100%) invert(30%) sepia(79%) saturate(2500%) hue-rotate(229deg); }
+.signal-ar-shortcuts>span:first-child img { width: 19.5px; height: 19.501px; margin: 2.25px; }

@@ -4,7 +4,7 @@ const assets = '/case-studies/signal-personalizado/assets/video'
 
 /** Original FESTEJO media for each market; completion follows the media, never a timeout. */
 export function SignalVideoCongrats({ playing, onComplete, onPlaybackBlocked, market = 'mlm' }: {
-  market?: 'mlm' | 'mlb'
+  market?: 'mlm' | 'mlb' | 'mla'
   playing: boolean
   onComplete: () => void
   onPlaybackBlocked?: () => void
@@ -30,7 +30,7 @@ export function SignalVideoCongrats({ playing, onComplete, onPlaybackBlocked, ma
     return () => { cancelled = true }
   }, [playing, ready, failed])
 
-  return <div className="signal-video-onboarding signal-video-congrats" data-playing={running} data-ended={ended} data-failed={failed} aria-busy={!ready && !failed}>
+  return <div className={`signal-video-onboarding signal-video-congrats signal-video-congrats-${market}`} data-playing={running} data-ended={ended} data-failed={failed} aria-busy={!ready && !failed}>
     <video ref={video} className="signal-onboarding-video" muted playsInline preload="auto"
       poster={`${assets}/${market}-congrats-poster.png`} aria-label={brazil ? "Vídeo de confirmação do seu cartão de crédito Mercado Pago" : "Video de confirmación de tu tarjeta de crédito Mercado Pago"}
       onLoadedData={event => { setReady(true); if (Number.isFinite(event.currentTarget.duration)) setDurationMs(event.currentTarget.duration * 1000) }}
@@ -38,8 +38,8 @@ export function SignalVideoCongrats({ playing, onComplete, onPlaybackBlocked, ma
       onEnded={() => { setEnded(true); onComplete() }} onError={() => { setFailed(true); blocked.current?.() }}>
       <source src={`${assets}/${market}-congrats.mp4`} type="video/mp4" />
     </video>
-    <h4 className="signal-video-title signal-congrats-title">{brazil ? "Pronto! Você já tem seu cartão de crédito" : "¡Listo! Ya tienes tu tarjeta de crédito"}</h4>
-    <p className="signal-video-subtitle signal-congrats-subtitle">{brazil ? "Use seu cartão virtual enquanto entregamos seu cartão físico." : "Usa tu tarjeta digital mientras te entregamos tu tarjeta física."}</p>
+    <h4 className="signal-video-title signal-congrats-title">{market === 'mla' ? "¡Listo! Ya podés comprar online y pagar con QR" : brazil ? "Pronto! Você já tem seu cartão de crédito" : "¡Listo! Ya tienes tu tarjeta de crédito"}</h4>
+    <p className="signal-video-subtitle signal-congrats-subtitle">{market === 'mla' ? "Pronto recibirás tu tarjeta física." : brazil ? "Use seu cartão virtual enquanto entregamos seu cartão físico." : "Usa tu tarjeta digital mientras te entregamos tu tarjeta física."}</p>
     <div className="signal-video-progress" aria-hidden="true"><span style={{ animationDuration: `${durationMs}ms` }} /></div>
     {failed && <p className="signal-video-error" role="alert">No se pudo cargar el video de confirmación. Podés reiniciar el recorrido para volver a intentarlo.</p>}
   </div>
